@@ -1,0 +1,855 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="wild_puma">
+  <link name="base_frame" />
+  <joint name="base_frame_joint" type="fixed">
+    <parent link="base_frame" />
+    <child link="base_link" />
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.012" rpy="0 0 0" />
+      <mass value="0.42" />
+      <inertia ixx="0.00022988" ixy="0" ixz="0" iyy="0.001949815" iyz="0" izz="0.002145815" />
+    </inertial>
+    <visual name="battery">
+      <origin xyz="0 0 0.012" rpy="0 0 0" />
+      <geometry>
+        <box size="0.235 0.078 0.022" />
+      </geometry>
+      <material name="color_battery">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="base_link_solid">
+      <origin xyz="0 0 0.012" rpy="0 0 0" />
+      <geometry>
+        <box size="0.235 0.078 0.022" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_small_chassis_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000266666666667" ixy="0" ixz="0" iyy="0.000108333333333" iyz="0" izz="0.000321666666667" />
+    </inertial>
+    <visual name="front_small_chassis_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/small_chassis_with_frame_connector.dae" />
+      </geometry>
+      <material name="color_front_small_chassis_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="front_small_chassis_link_solid">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.12 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_wheel_chassis_short_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000266666666667" ixy="0" ixz="0" iyy="0.000108333333333" iyz="0" izz="0.000321666666667" />
+    </inertial>
+    <visual name="front_wheel_chassis_short_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/wheel_chassis_short.dae" />
+      </geometry>
+      <material name="color_front_wheel_chassis_short_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="front_wheel_chassis_short_link_solid">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.12 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_motor_asm_link">
+    <inertial>
+      <origin xyz="0 0.044 0" rpy="1.57079632679 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="1.2475e-05" ixy="0" ixz="0" iyy="1.2475e-05" iyz="0" izz="1.28e-05" />
+    </inertial>
+    <visual name="front_left_motor_asm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/left_motor_asm.dae" />
+      </geometry>
+      <material name="color_front_left_motor_asm_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="front_left_motor_asm_link_solid">
+      <origin xyz="0 0.044 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.027" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002455275" ixy="0" ixz="0" iyy="0.0002455275" iyz="0" izz="0.000377055" />
+    </inertial>
+    <visual name="front_left_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_tyre.dae" />
+      </geometry>
+      <material name="color_front_left_wheel_link_visual">
+        <color rgba="0.145 0.16 0.19 1" />
+      </material>
+    </visual>
+    <visual name="front_left_wheel_link_fixed_joint_lump__front_left_wheel_adapter_link_visual_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_adapter.dae" />
+      </geometry>
+      <material name="color_front_left_wheel_link_fixed_joint_lump__front_left_wheel_adapter_link_visual_1">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <visual name="front_left_wheel_link_fixed_joint_lump__front_left_wheel_rim_link_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_rim.dae" />
+      </geometry>
+      <material name="color_front_left_wheel_link_fixed_joint_lump__front_left_wheel_rim_link_visual_2">
+        <color rgba="0.75 0.79 0.84 1" />
+      </material>
+    </visual>
+    <collision name="front_left_wheel_link_solid">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.063" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_right_motor_asm_link">
+    <inertial>
+      <origin xyz="0 -0.044 0" rpy="1.57079632679 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="1.2475e-05" ixy="0" ixz="0" iyy="1.2475e-05" iyz="0" izz="1.28e-05" />
+    </inertial>
+    <visual name="front_right_motor_asm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/right_motor_asm.dae" />
+      </geometry>
+      <material name="color_front_right_motor_asm_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="front_right_motor_asm_link_solid">
+      <origin xyz="0 -0.044 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.027" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="front_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002455275" ixy="0" ixz="0" iyy="0.0002455275" iyz="0" izz="0.000377055" />
+    </inertial>
+    <visual name="front_right_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_tyre.dae" />
+      </geometry>
+      <material name="color_front_right_wheel_link_visual">
+        <color rgba="0.145 0.16 0.19 1" />
+      </material>
+    </visual>
+    <visual name="front_right_wheel_link_fixed_joint_lump__front_right_wheel_adapter_link_visual_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_adapter.dae" />
+      </geometry>
+      <material name="color_front_right_wheel_link_fixed_joint_lump__front_right_wheel_adapter_link_visual_1">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <visual name="front_right_wheel_link_fixed_joint_lump__front_right_wheel_rim_link_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_rim.dae" />
+      </geometry>
+      <material name="color_front_right_wheel_link_fixed_joint_lump__front_right_wheel_rim_link_visual_2">
+        <color rgba="0.75 0.79 0.84 1" />
+      </material>
+    </visual>
+    <collision name="front_right_wheel_link_solid">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.063" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="mid_wheel_chassis_long_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000281666666667" ixy="0" ixz="0" iyy="0.000123333333333" iyz="0" izz="0.000321666666667" />
+    </inertial>
+    <visual name="mid_wheel_chassis_long_link_visual">
+      <origin xyz="0 0 0.005" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/wheel_chassis_long.dae" />
+      </geometry>
+      <material name="color_mid_wheel_chassis_long_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="mid_wheel_chassis_long_link_solid">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.12 0.05" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="mid_left_motor_asm_link">
+    <inertial>
+      <origin xyz="0 0.044 0" rpy="1.57079632679 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="1.2475e-05" ixy="0" ixz="0" iyy="1.2475e-05" iyz="0" izz="1.28e-05" />
+    </inertial>
+    <visual name="mid_left_motor_asm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/left_motor_asm.dae" />
+      </geometry>
+      <material name="color_mid_left_motor_asm_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="mid_left_motor_asm_link_solid">
+      <origin xyz="0 0.044 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.027" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="mid_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002455275" ixy="0" ixz="0" iyy="0.0002455275" iyz="0" izz="0.000377055" />
+    </inertial>
+    <visual name="mid_left_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_tyre.dae" />
+      </geometry>
+      <material name="color_mid_left_wheel_link_visual">
+        <color rgba="0.145 0.16 0.19 1" />
+      </material>
+    </visual>
+    <visual name="mid_left_wheel_link_fixed_joint_lump__mid_left_wheel_adapter_link_visual_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_adapter.dae" />
+      </geometry>
+      <material name="color_mid_left_wheel_link_fixed_joint_lump__mid_left_wheel_adapter_link_visual_1">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <visual name="mid_left_wheel_link_fixed_joint_lump__mid_left_wheel_rim_link_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_rim.dae" />
+      </geometry>
+      <material name="color_mid_left_wheel_link_fixed_joint_lump__mid_left_wheel_rim_link_visual_2">
+        <color rgba="0.75 0.79 0.84 1" />
+      </material>
+    </visual>
+    <collision name="mid_left_wheel_link_solid">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.063" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="mid_right_motor_asm_link">
+    <inertial>
+      <origin xyz="0 -0.044 0" rpy="1.57079632679 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="1.2475e-05" ixy="0" ixz="0" iyy="1.2475e-05" iyz="0" izz="1.28e-05" />
+    </inertial>
+    <visual name="mid_right_motor_asm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/right_motor_asm.dae" />
+      </geometry>
+      <material name="color_mid_right_motor_asm_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="mid_right_motor_asm_link_solid">
+      <origin xyz="0 -0.044 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.027" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="mid_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002455275" ixy="0" ixz="0" iyy="0.0002455275" iyz="0" izz="0.000377055" />
+    </inertial>
+    <visual name="mid_right_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_tyre.dae" />
+      </geometry>
+      <material name="color_mid_right_wheel_link_visual">
+        <color rgba="0.145 0.16 0.19 1" />
+      </material>
+    </visual>
+    <visual name="mid_right_wheel_link_fixed_joint_lump__mid_right_wheel_adapter_link_visual_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_adapter.dae" />
+      </geometry>
+      <material name="color_mid_right_wheel_link_fixed_joint_lump__mid_right_wheel_adapter_link_visual_1">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <visual name="mid_right_wheel_link_fixed_joint_lump__mid_right_wheel_rim_link_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_rim.dae" />
+      </geometry>
+      <material name="color_mid_right_wheel_link_fixed_joint_lump__mid_right_wheel_rim_link_visual_2">
+        <color rgba="0.75 0.79 0.84 1" />
+      </material>
+    </visual>
+    <collision name="mid_right_wheel_link_solid">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.063" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_small_chassis_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000266666666667" ixy="0" ixz="0" iyy="0.000108333333333" iyz="0" izz="0.000321666666667" />
+    </inertial>
+    <visual name="rear_small_chassis_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/small_chassis_with_frame_connector.dae" />
+      </geometry>
+      <material name="color_rear_small_chassis_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="rear_small_chassis_link_solid">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.12 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_wheel_chassis_short_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000266666666667" ixy="0" ixz="0" iyy="0.000108333333333" iyz="0" izz="0.000321666666667" />
+    </inertial>
+    <visual name="rear_wheel_chassis_short_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/wheel_chassis_short.dae" />
+      </geometry>
+      <material name="color_rear_wheel_chassis_short_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="rear_wheel_chassis_short_link_solid">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07 0.12 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_left_motor_asm_link">
+    <inertial>
+      <origin xyz="0 0.044 0" rpy="1.57079632679 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="1.2475e-05" ixy="0" ixz="0" iyy="1.2475e-05" iyz="0" izz="1.28e-05" />
+    </inertial>
+    <visual name="rear_left_motor_asm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/left_motor_asm.dae" />
+      </geometry>
+      <material name="color_rear_left_motor_asm_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="rear_left_motor_asm_link_solid">
+      <origin xyz="0 0.044 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.027" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_left_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002455275" ixy="0" ixz="0" iyy="0.0002455275" iyz="0" izz="0.000377055" />
+    </inertial>
+    <visual name="rear_left_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_tyre.dae" />
+      </geometry>
+      <material name="color_rear_left_wheel_link_visual">
+        <color rgba="0.145 0.16 0.19 1" />
+      </material>
+    </visual>
+    <visual name="rear_left_wheel_link_fixed_joint_lump__rear_left_wheel_adapter_link_visual_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_adapter.dae" />
+      </geometry>
+      <material name="color_rear_left_wheel_link_fixed_joint_lump__rear_left_wheel_adapter_link_visual_1">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <visual name="rear_left_wheel_link_fixed_joint_lump__rear_left_wheel_rim_link_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/left_wheel_rim.dae" />
+      </geometry>
+      <material name="color_rear_left_wheel_link_fixed_joint_lump__rear_left_wheel_rim_link_visual_2">
+        <color rgba="0.75 0.79 0.84 1" />
+      </material>
+    </visual>
+    <collision name="rear_left_wheel_link_solid">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.063" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_right_motor_asm_link">
+    <inertial>
+      <origin xyz="0 -0.044 0" rpy="1.57079632679 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="1.2475e-05" ixy="0" ixz="0" iyy="1.2475e-05" iyz="0" izz="1.28e-05" />
+    </inertial>
+    <visual name="rear_right_motor_asm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/right_motor_asm.dae" />
+      </geometry>
+      <material name="color_rear_right_motor_asm_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="rear_right_motor_asm_link_solid">
+      <origin xyz="0 -0.044 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.016" length="0.027" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rear_right_wheel_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="0.0002455275" ixy="0" ixz="0" iyy="0.0002455275" iyz="0" izz="0.000377055" />
+    </inertial>
+    <visual name="rear_right_wheel_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_tyre.dae" />
+      </geometry>
+      <material name="color_rear_right_wheel_link_visual">
+        <color rgba="0.145 0.16 0.19 1" />
+      </material>
+    </visual>
+    <visual name="rear_right_wheel_link_fixed_joint_lump__rear_right_wheel_adapter_link_visual_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_adapter.dae" />
+      </geometry>
+      <material name="color_rear_right_wheel_link_fixed_joint_lump__rear_right_wheel_adapter_link_visual_1">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <visual name="rear_right_wheel_link_fixed_joint_lump__rear_right_wheel_rim_link_visual_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/wheels/right_wheel_rim.dae" />
+      </geometry>
+      <material name="color_rear_right_wheel_link_fixed_joint_lump__rear_right_wheel_rim_link_visual_2">
+        <color rgba="0.75 0.79 0.84 1" />
+      </material>
+    </visual>
+    <collision name="rear_right_wheel_link_solid">
+      <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+      <geometry>
+        <cylinder radius="0.063" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="top_chassis_link">
+    <inertial>
+      <origin xyz="0 0 0.01504" rpy="0 0 0" />
+      <mass value="0.2" />
+      <inertia ixx="0.000240266666667" ixy="0" ixz="0" iyy="0.00240693333333" iyz="0" izz="0.00264666666667" />
+    </inertial>
+    <visual name="top_chassis_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="1 1 1" filename="package://basic_robot/models/wildthumper/meshes/bases/top_chassis_with_standoffs.dae" />
+      </geometry>
+      <material name="color_top_chassis_link_visual">
+        <color rgba="0.3 0.36 0.44 1" />
+      </material>
+    </visual>
+    <collision name="top_chassis_link_solid">
+      <origin xyz="0 0 0.01504" rpy="0 0 0" />
+      <geometry>
+        <box size="0.38 0.12 0.004" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link1">
+    <inertial>
+      <origin xyz="0 0 0.0561" rpy="0 0 0" />
+      <mass value="0.125" />
+      <inertia ixx="0.00031843765625" ixy="0" ixz="0" iyy="0.00031843765625" iyz="0" izz="6.22028125e-05" />
+    </inertial>
+    <visual name="arm_mesh_1">
+      <origin xyz="0 0 0" rpy="0 0 1.57079632679" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link1.stl" />
+      </geometry>
+      <material name="color_arm_mesh_1">
+        <color rgba="0.095 0.42 0.84 1" />
+      </material>
+    </visual>
+    <collision name="puma_link1_solid">
+      <origin xyz="0 0 0.07675" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02025" length=".1415" />
+      </geometry>
+    </collision>
+    <collision name="foot">
+      <origin xyz="0 0 0.003" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link2">
+    <inertial>
+      <origin xyz="0 0 0.0075" rpy="0 0 0" />
+      <mass value="0.0703125" />
+      <inertia ixx="2.66319580078e-05" ixy="0" ixz="0" iyy="2.66319580078e-05" iyz="0" izz="1.10764160156e-05" />
+    </inertial>
+    <visual name="arm_mesh_2">
+      <origin xyz="0 0 -0.025" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link2.stl" />
+      </geometry>
+      <material name="color_arm_mesh_2">
+        <color rgba="0.98 0.51 0.08 1" />
+      </material>
+    </visual>
+    <collision name="puma_link2_solid">
+      <origin xyz="0 0 0.0075" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.01775" length="0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link3">
+    <inertial>
+      <origin xyz="0.04125 0 0.02325" rpy="0 0 0" />
+      <mass value="0.0390625" />
+      <inertia ixx="5.24678548177e-06" ixy="0" ixz="0" iyy="7.98543294271e-05" iyz="0" izz="8.18052164714e-05" />
+    </inertial>
+    <visual name="arm_mesh_3">
+      <origin xyz="0 0 0.010875" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link3.stl" />
+      </geometry>
+      <material name="color_arm_mesh_3">
+        <color rgba="0.83 0.88 0.91 1" />
+      </material>
+    </visual>
+    <collision name="puma_link3_solid">
+      <origin xyz="0.04125 0 0.02325" rpy="0 0 0" />
+      <geometry>
+        <box size="0.155 0.03325 0.0225" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link4">
+    <inertial>
+      <origin xyz="0.0305 0 -0.01015" rpy="0 0 0" />
+      <mass value="0.0390625" />
+      <inertia ixx="2.54720052083e-06" ixy="0" ixz="0" iyy="4.68841552734e-05" iyz="0" izz="4.82448323568e-05" />
+    </inertial>
+    <visual name="arm_mesh_4">
+      <origin xyz="0 0 -0.01015" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link4.stl" />
+      </geometry>
+      <material name="color_arm_mesh_4">
+        <color rgba="0.095 0.42 0.84 1" />
+      </material>
+    </visual>
+    <collision name="puma_link4_solid">
+      <origin xyz="0.0305 0 -0.01015" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11925 0.0245 0.0135" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link5">
+    <inertial>
+      <origin xyz="0 0 0.0055" rpy="0 0 0" />
+      <mass value="0.009375" />
+      <inertia ixx="3.060546875e-07" ixy="0" ixz="0" iyy="3.060546875e-07" iyz="0" izz="4.23046875e-07" />
+    </inertial>
+    <visual name="arm_mesh_5">
+      <origin xyz="0 0 0" rpy="0 0 1.57079632679" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link5.stl" />
+      </geometry>
+      <material name="color_arm_mesh_5">
+        <color rgba="0.98 0.51 0.08 1" />
+      </material>
+    </visual>
+    <collision name="puma_link5_solid">
+      <origin xyz="0 0 0.0055" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0095" length="0.011" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0046875" />
+      <inertia ixx="6.75e-08" ixy="0" ixz="0" iyy="6.75e-08" iyz="0" izz="6.75e-08" />
+    </inertial>
+    <visual name="arm_mesh_6">
+      <origin xyz="0 0 0" rpy="3.14159265359 0 1.57079632679" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link6.stl" />
+      </geometry>
+      <material name="color_arm_mesh_6">
+        <color rgba="0.83 0.88 0.91 1" />
+      </material>
+    </visual>
+    <collision name="puma_link6_solid">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.006" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="puma_link7">
+    <inertial>
+      <origin xyz="0 0 -0.00125" rpy="0 0 0" />
+      <mass value="0.0015625" />
+      <inertia ixx="1.60725911458e-08" ixy="0" ixz="0" iyy="1.60725911458e-08" iyz="0" izz="3.0517578125e-08" />
+    </inertial>
+    <visual name="arm_mesh_7">
+      <origin xyz="0 0 -0.0025" rpy="0 0 0" />
+      <geometry>
+        <mesh scale="0.00635 0.00635 0.00635" filename="package://basic_robot/meshes/puma_link7.stl" />
+      </geometry>
+      <material name="color_arm_mesh_7">
+        <color rgba="0.98 0.51 0.08 1" />
+      </material>
+    </visual>
+    <collision name="puma_link7_solid">
+      <origin xyz="0 0 -0.00125" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.00625" length="0.0025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_small_chassis_joint" type="fixed">
+    <origin xyz="0.075 0 -0.02" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="front_small_chassis_link" />
+  </joint>
+  <joint name="front_wheel_chassis_short_joint" type="fixed">
+    <origin xyz="0.15 0 -0.02" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="front_wheel_chassis_short_link" />
+  </joint>
+  <joint name="front_left_motor_asm_joint" type="fixed">
+    <origin xyz="0 0.03 -0.01" rpy="0 0 0" />
+    <parent link="front_wheel_chassis_short_link" />
+    <child link="front_left_motor_asm_link" />
+  </joint>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <origin xyz="0 0.09 0" rpy="0 0 0" />
+    <parent link="front_left_motor_asm_link" />
+    <child link="front_left_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="26" />
+    <dynamics damping="0.002" />
+  </joint>
+  <joint name="front_right_motor_asm_joint" type="fixed">
+    <origin xyz="0 -0.03 -0.01" rpy="0 0 0" />
+    <parent link="front_wheel_chassis_short_link" />
+    <child link="front_right_motor_asm_link" />
+  </joint>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.09 0" rpy="0 0 0" />
+    <parent link="front_right_motor_asm_link" />
+    <child link="front_right_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="26" />
+    <dynamics damping="0.002" />
+  </joint>
+  <joint name="mid_wheel_chassis_long_joint" type="fixed">
+    <origin xyz="0 0 -0.025" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="mid_wheel_chassis_long_link" />
+  </joint>
+  <joint name="mid_left_motor_asm_joint" type="fixed">
+    <origin xyz="0 0.03 -0.005" rpy="0 0 0" />
+    <parent link="mid_wheel_chassis_long_link" />
+    <child link="mid_left_motor_asm_link" />
+  </joint>
+  <joint name="mid_left_wheel_joint" type="continuous">
+    <origin xyz="0 0.09 0" rpy="0 0 0" />
+    <parent link="mid_left_motor_asm_link" />
+    <child link="mid_left_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="26" />
+    <dynamics damping="0.002" />
+  </joint>
+  <joint name="mid_right_motor_asm_joint" type="fixed">
+    <origin xyz="0 -0.03 -0.005" rpy="0 0 0" />
+    <parent link="mid_wheel_chassis_long_link" />
+    <child link="mid_right_motor_asm_link" />
+  </joint>
+  <joint name="mid_right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.09 0" rpy="0 0 0" />
+    <parent link="mid_right_motor_asm_link" />
+    <child link="mid_right_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="26" />
+    <dynamics damping="0.002" />
+  </joint>
+  <joint name="rear_small_chassis_joint" type="fixed">
+    <origin xyz="-0.075 0 -0.02" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rear_small_chassis_link" />
+  </joint>
+  <joint name="rear_wheel_chassis_short_joint" type="fixed">
+    <origin xyz="-0.15 0 -0.02" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="rear_wheel_chassis_short_link" />
+  </joint>
+  <joint name="rear_left_motor_asm_joint" type="fixed">
+    <origin xyz="0 0.03 -0.01" rpy="0 0 0" />
+    <parent link="rear_wheel_chassis_short_link" />
+    <child link="rear_left_motor_asm_link" />
+  </joint>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <origin xyz="0 0.09 0" rpy="0 0 0" />
+    <parent link="rear_left_motor_asm_link" />
+    <child link="rear_left_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="26" />
+    <dynamics damping="0.002" />
+  </joint>
+  <joint name="rear_right_motor_asm_joint" type="fixed">
+    <origin xyz="0 -0.03 -0.01" rpy="0 0 0" />
+    <parent link="rear_wheel_chassis_short_link" />
+    <child link="rear_right_motor_asm_link" />
+  </joint>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <origin xyz="0 -0.09 0" rpy="0 0 0" />
+    <parent link="rear_right_motor_asm_link" />
+    <child link="rear_right_wheel_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="2" velocity="26" />
+    <dynamics damping="0.002" />
+  </joint>
+  <joint name="top_chassis_joint" type="fixed">
+    <origin xyz="0 0 0.0145" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="top_chassis_link" />
+  </joint>
+  <joint name="puma_mount" type="fixed">
+    <origin xyz="0 0 0.01704" rpy="0 0 0" />
+    <parent link="top_chassis_link" />
+    <child link="puma_link1" />
+  </joint>
+  <joint name="j1" type="revolute">
+    <origin xyz="0 0 0.16795" rpy="1.57079632679 0 0" />
+    <parent link="puma_link1" />
+    <child link="puma_link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.6" upper="2.6" effort="2.0" velocity="1.0" />
+    <dynamics damping="0.0002" />
+  </joint>
+  <joint name="j2" type="revolute">
+    <origin xyz="0 0 0.037525" rpy="0 0 0" />
+    <parent link="puma_link2" />
+    <child link="puma_link3" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.12" upper="1.05" effort="2.0" velocity="1.0" />
+    <dynamics damping="0.0002" />
+  </joint>
+  <joint name="j3" type="revolute">
+    <origin xyz="0.10795 0 0.01015" rpy="0 0 -1.57079632679" />
+    <parent link="puma_link3" />
+    <child link="puma_link4" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.48" upper="1.12" effort="1.0" velocity="1.0" />
+    <dynamics damping="0.0002" />
+  </joint>
+  <joint name="j4" type="revolute">
+    <origin xyz="0.090525 0 -0.01015" rpy="1.57079632679 0 1.57079632679" />
+    <parent link="puma_link4" />
+    <child link="puma_link5" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5" upper="1.5" effort="0.4" velocity="1.0" />
+    <dynamics damping="0.0002" />
+  </joint>
+  <joint name="j5" type="revolute">
+    <origin xyz="0 0 0.01775" rpy="1.57079632679 0 0" />
+    <parent link="puma_link5" />
+    <child link="puma_link6" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.1" upper="1.1" effort="0.4" velocity="1.0" />
+    <dynamics damping="0.0002" />
+  </joint>
+  <joint name="j6" type="revolute">
+    <origin xyz="0 0.01395 0" rpy="-1.57079632679 0 0" />
+    <parent link="puma_link6" />
+    <child link="puma_link7" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5" upper="1.5" effort="0.3" velocity="1.0" />
+    <dynamics damping="0.0002" />
+  </joint>
+</robot>

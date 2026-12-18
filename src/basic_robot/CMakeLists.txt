@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.10)
+project(basic_robot)
+find_package(ament_cmake REQUIRED)
+
+install(DIRECTORY meshes urdf DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY models/wild_puma models/wildthumper
+        DESTINATION share/${PROJECT_NAME}/models)
+install(FILES launch/wild_puma.launch.py DESTINATION share/${PROJECT_NAME}/launch)
+install(FILES rviz/wild_puma.rviz DESTINATION share/${PROJECT_NAME}/rviz)
+install(FILES worlds/lab.sdf DESTINATION share/${PROJECT_NAME}/worlds)
+install(PROGRAMS scripts/arm_demo scripts/verify_demo DESTINATION lib/${PROJECT_NAME})
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(model_checks test/test_model.py TIMEOUT 90)
+endif()
+ament_package()

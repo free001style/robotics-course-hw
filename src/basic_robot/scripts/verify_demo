@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Pass only on real, concurrent chassis and arm motion, with fresh TF and clock."""
+import math
+import time
+
+import rclpy
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import JointState
+from tf2_ros import Buffer, TransformException, TransformListener
+
+
+def stamp(msg):
+    return msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+
+
+def main():
+    rclpy.init()
+    n = Node('verify_demo')
+    n.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
+    tf = Buffer()
+    listener = TransformListener(tf, n)
+    latest = {}
+    for typ, topic in [(JointState, '/joint_states'), (Odometry, '/odom')]:
+        n.create_subscription(typ,topic,lambda x,k=topic: latest.update({k:x}),qos_profile_sensor_data)
+    t_end = time.monotonic()+90
+    prev = None
+    samples = 0
+    distance = 0.
+    positions = [[] for _ in range(6)]
+    try:
+        while rclpy.ok() and time.monotonic() < t_end:
+            rclpy.spin_once(n, timeout_sec=.05)
+            if len(latest) != 2:
+                continue
+            js, odom = latest['/joint_states'], latest['/odom']
+            now = n.get_clock().now().nanoseconds*1e-9
+            if now <= 0 or max(abs(now-stamp(x)) for x in (js,odom)) > .3:
+                continue
+            if prev and stamp(odom) - prev[0] < .1:
+                continue
+            try:
+                end = tf.lookup_transform('odom','puma_link7',Time())
+                if abs(stamp(end)-now) > .3:
+                    continue
+            except TransformException:
+                continue
+            values = dict(zip(js.name,js.position))
+            if not all(f'j{i}' in values for i in range(1,7)):
+                continue
+            q = [values[f'j{i}'] for i in range(1,7)]
+            pose = odom.pose.pose
+            p, r = pose.position, pose.orientation
+            if not all(map(math.isfinite, [*q,p.x,p.y,p.z,r.x,r.y,r.z,r.w])):
+                raise SystemExit('FAIL: non-finite state')
+            if 1-2*(r.x*r.x+r.y*r.y) < math.cos(math.radians(15)):
+                raise SystemExit('FAIL: platform tilt > 15 degrees')
+            for values_i, v in zip(positions,q):
+                values_i.append(v)
+            if prev and stamp(odom)-prev[0] < .4:
+                dx = math.hypot(p.x-prev[1],p.y-prev[2])
+                if dx > .002 and max(abs(x-y) for x,y in zip(q,prev[3])) > .004:
+                    samples += 1
+                    distance += dx
+            prev = (stamp(odom), p.x, p.y, q)
+            if samples >= 6 and distance > .10 and min(max(v)-min(v) for v in positions) > .06:
+                print(f'PASS: simultaneous travel {distance:.3f} m, {samples} intervals, '
+                      '6 joints moving, fresh /clock, /odom, /joint_states and odom -> puma_link7')
+                return
+        raise SystemExit(f'FAIL: {samples} simultaneous intervals, {distance:.3f} m. Check TF and both controllers.')
+    finally:
+        del listener
+        n.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

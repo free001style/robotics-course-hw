@@ -1,0 +1,2 @@
+PASS: simultaneous travel 0.104 m, 7 intervals, 6 joints moving, fresh /clock, /odom, /joint_states and odom -> puma_link7
+[INFO] [1797622129.170825283] [arm_demo]: Sequence complete. Target = home.

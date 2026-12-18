@@ -1,0 +1,24 @@
+# MAVProxy — фрагмент консоли. Удалены повторы эха и приглашения ввода.
+rc 1 1500
+rc 3 1500
+AP: ArduRover V4.7.3 (d9c5097c)
+Received 1253 parameters (ftp)
+AP: EKF3 IMU0 initialised
+mode MANUAL
+Got COMMAND_ACK: DO_SET_MODE: ACCEPTED
+AP: EKF3 IMU0 tilt alignment complete
+AP: EKF3 IMU0 MAG0 initial yaw alignment complete
+AP: EKF3 IMU0 origin set
+arm throttle
+Got COMMAND_ACK: COMPONENT_ARM_DISARM: ACCEPTED
+AP: Throttle armed
+rc 3 1500
+ARMED
+rc 3 1580
+rc 1 1590
+rc 1 1500
+rc 3 1500
+disarm
+Got COMMAND_ACK: COMPONENT_ARM_DISARM: ACCEPTED
+AP: Throttle disarmed
+DISARMED
